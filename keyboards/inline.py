@@ -1,6 +1,6 @@
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
-def get_styles_keyboard() -> InlineKeyboardMarkup:
+def get_styles_keyboard(is_pro: bool = False) -> InlineKeyboardMarkup:
     buttons = [
         [
             InlineKeyboardButton(text="🩸 SILHOUETTE", callback_data="style_silhouette"),
@@ -10,10 +10,21 @@ def get_styles_keyboard() -> InlineKeyboardMarkup:
             InlineKeyboardButton(text="⚡ RGB GLITCH", callback_data="style_glitch"),
             InlineKeyboardButton(text="🔥 THERMAL", callback_data="style_thermal"),
         ],
-        [
-            InlineKeyboardButton(text="💎 SERIALKILL4 PRO", callback_data="pro_info"),
-        ]
     ]
+
+    if is_pro:
+        buttons.append([
+            InlineKeyboardButton(text="🧬 PIXEL SORT", callback_data="style_pixelsort"),
+            InlineKeyboardButton(text="💿 CHROME", callback_data="style_chrome"),
+        ])
+        buttons.append([
+            InlineKeyboardButton(text="📼 VHS 90s", callback_data="style_vhs"),
+        ])
+    else:
+        buttons.append([
+            InlineKeyboardButton(text="💎 THRRESHBOT PRO", callback_data="pro_info"),
+        ])
+
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
 def get_colors_keyboard() -> InlineKeyboardMarkup:
@@ -38,7 +49,7 @@ def get_colors_keyboard() -> InlineKeyboardMarkup:
 def get_pro_keyboard() -> InlineKeyboardMarkup:
     buttons = [
         [
-            InlineKeyboardButton(text="⭐️ Купить PRO на 30 дней (50 ⭐️)", callback_data="pro_buy"),
+            InlineKeyboardButton(text="⭐ Оплатить PRO (1 месяц)", callback_data="pro_buy"),
         ],
         [
             InlineKeyboardButton(text="⬅️ Назад к фильтрам", callback_data="back_to_styles"),
